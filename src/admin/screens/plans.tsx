@@ -36,7 +36,7 @@ export function PlansScreen() {
 			features: [
 				__( 'Everything in Free', 'brickmoat' ),
 				__( 'Blocks bots caught on other stores', 'brickmoat' ),
-				__( 'Discord and text-message alerts', 'brickmoat' ),
+				__( 'Discord alerts', 'brickmoat' ),
 				__( 'Attack report hosted online, as a page and a PDF', 'brickmoat' ),
 				__( '90-day history in your online dashboard', 'brickmoat' ),
 			],
@@ -60,7 +60,7 @@ export function PlansScreen() {
 		[ __( 'Email and Slack alerts', 'brickmoat' ), true, true, true ],
 		[ __( 'Attack report you can download', 'brickmoat' ), true, true, true ],
 		[ __( 'Blocks bots caught on other stores', 'brickmoat' ), false, true, true ],
-		[ __( 'Discord and text-message alerts', 'brickmoat' ), false, true, true ],
+		[ __( 'Discord alerts', 'brickmoat' ), false, true, true ],
 		[ __( 'Attack report hosted online, as a page and a PDF', 'brickmoat' ), false, true, true ],
 		[ __( 'History kept on this site', 'brickmoat' ), __( 'Up to 90 days', 'brickmoat' ), __( 'Up to 90 days', 'brickmoat' ), __( 'Up to 90 days', 'brickmoat' ) ],
 		[ __( 'History in the online dashboard', 'brickmoat' ), false, __( '90 days', 'brickmoat' ), __( '90 days', 'brickmoat' ) ],

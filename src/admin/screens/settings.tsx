@@ -145,6 +145,16 @@ function LicenceSection() {
 					{ error }
 				</p>
 			) : null }
+			{ licence.proActive ? (
+				<p className="max-w-[620px] text-13 leading-[1.5] text-muted">
+					{ licence.plan === 'agency'
+						? __( 'Your online Brickmoat account has Discord alerts, 90 days of history, your attack reports and all your client stores in one place. Sign in with the email address you bought with; the welcome email has a button to choose your password.', 'brickmoat' )
+						: __( 'Your online Brickmoat account has Discord alerts, 90 days of history and your attack reports. Sign in with the email address you bought with; the welcome email has a button to choose your password.', 'brickmoat' ) }{ ' ' }
+					<TextLink href={ state.urls.account } target="_blank" rel="noreferrer">
+						{ __( 'Open your Brickmoat account', 'brickmoat' ) }
+					</TextLink>
+				</p>
+			) : null }
 		</Section>
 	);
 }
@@ -523,7 +533,7 @@ export function SettingsScreen() {
 									</Field>
 									{ pro ? (
 										<p className="text-13 text-muted">
-											{ __( 'Discord and text-message alerts are sent by the Brickmoat service and set up in your Brickmoat account.', 'brickmoat' ) }{ ' ' }
+											{ __( 'Discord alerts are sent by the Brickmoat service and set up in your Brickmoat account.', 'brickmoat' ) }{ ' ' }
 											<TextLink href={ state.urls.account } target="_blank" rel="noreferrer" className="font-normal">
 												{ __( 'Open account', 'brickmoat' ) }
 											</TextLink>

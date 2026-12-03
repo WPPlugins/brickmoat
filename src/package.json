@@ -1,6 +1,6 @@
 {
   "name": "brickmoat",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Source of the scripts and styles in the build folder of Brickmoat for WooCommerce. Run \"npm install\" and \"npm run build\" in this folder.",
   "scripts": {

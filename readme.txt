@@ -4,7 +4,7 @@ Tags: woocommerce, card testing, fraud prevention, checkout security, bot protec
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,7 @@ Pro is a separate online service run by Brickmoat, not extra code in this plugin
 
 * **Protection from other stores.** The service collects the bots caught on every connected store and sends your store the list, so a bot caught elsewhere is blocked on yours before it tries a single card.
 * **Your attack reports hosted online**, as a web page and a PDF you can link to.
-* **Discord and text-message alerts**, sent by the service.
+* **Discord alerts**, sent by the service.
 * **A 90-day history in your online dashboard**, and one dashboard showing every store for people who look after several. The dashboard shows; settings, lockdown and cleanup are always done in your own WordPress dashboard.
 
 = Built to stay out of the way =
@@ -112,7 +112,7 @@ The free plugin makes no calls to outside services unless you turn on, or press,
 
 = Brickmoat service (only with a Pro licence key) =
 
-If you enter a licence key, the plugin talks to the Brickmoat service at `https://woo.brickmoat.com` from your server. It is used to check the licence, to download the list of bots caught on other stores, to report bots caught on yours, to host your attack reports, to show your store's status in your online dashboard, and to send the Discord and text-message alerts you set up in your Brickmoat account.
+If you enter a licence key, the plugin talks to the Brickmoat service at `https://woo.brickmoat.com` from your server. It is used to check the licence, to download the list of bots caught on other stores, to report bots caught on yours, to host your attack reports, to show your store's status in your online dashboard, and to send the Discord alerts you set up in your Brickmoat account.
 
 * **On saving the key and every 5 minutes after:** your licence key, your store's address and name, the address of the Brickmoat screen in your WordPress dashboard (for the online dashboard's "Open in WordPress" link), the plugin, WooCommerce and WordPress versions, whether lockdown is on and when the attack began, your protection level and lockdown options, the number of junk orders waiting for cleanup, and totals for the last 24 hours (attempts, allowed, checked, blocked, declined).
 * **When a checkout attempt is blocked or a card is declined:** the visitor's internet address and network, a one-way coded version of the browser's details, the email address used (turned into a one-way code on arrival and then discarded), the payment method and route, and the basket total. Ordinary shoppers are never reported, and card details are never sent.
@@ -151,6 +151,10 @@ By default the "I'm human" check is Brickmoat's own and contacts no one. If you 
 
 == Changelog ==
 
+= 1.0.3 =
+* With Pro active, Settings → Licence now links to your online Brickmoat account and says how to sign in.
+* Pro's alert list now says "Discord alerts": text-message alerts are not offered for now.
+
 = 1.0.2 =
 * "Chat with support" now opens the chat in the corner of the Brickmoat screen instead of a new tab. Nothing is loaded from the chat service until you press it; "External services" lists what it receives.
 
@@ -162,6 +166,9 @@ By default the "I'm human" check is Brickmoat's own and contacts no one. If you 
 * First release: protection on every checkout route, failed-card limits, automatic lockdown, junk-order cleanup, email and Slack alerts, a downloadable attack report, the event log, and the optional Pro service.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Pro customers can open their online Brickmoat account from Settings → Licence.
 
 = 1.0.2 =
 "Chat with support" now opens inside the Brickmoat screen. Nothing is loaded from the chat service until you press it.
