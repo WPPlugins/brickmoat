@@ -1,10 +1,11 @@
 import type { PluginState } from '@brickmoat/shared';
 import { Banner, Button, ErrorState, NavTabs, PageHeader, Skeleton, StatusPill, TextLink, UiProvider, useTheme, type NavTabItem } from '@brickmoat/ui';
 import { __ } from '@wordpress/i18n';
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLoad, type ApiFailure } from './api';
 import { mockEnabled } from './mock';
 import { useRoute, type Navigate, type Route, type View } from './nav';
+import { chatAvailable, openChat, resumeChat, type ChatDetails } from './support-chat';
 import { AttacksScreen } from './screens/attacks';
 import { CleanupScreen } from './screens/cleanup';
 import { EventsScreen } from './screens/events';
@@ -147,14 +148,59 @@ export function Shell( { actions, children, maxWidth }: { actions?: ReactNode; c
 					{ ! mockEnabled() && state.development ? __( 'Connected to a development Brickmoat service.', 'brickmoat' ) : null }
 				</span>
 				<span className="flex flex-wrap items-center gap-3">
-					{ /* A plain link: the chat opens in its own tab and nothing is loaded from it here. */ }
-					<TextLink href={ state.urls.support } target="_blank" rel="noreferrer">
-						{ __( 'Chat with support', 'brickmoat' ) }
-					</TextLink>
+					<SupportChat />
 					<span>Brickmoat { state.version }</span>
 				</span>
 			</footer>
 		</div>
+	);
+}
+
+/**
+ * "Chat with support": opens Brickmoat's support chat in the corner of the screen. Nothing is
+ * loaded from Crisp before the press. If it cannot load here, Crisp's own chat page is offered in a
+ * new tab instead.
+ */
+function SupportChat() {
+	const { state } = useApp();
+	const [ status, setStatus ] = useState< 'idle' | 'opening' | 'failed' >( 'idle' );
+	const details = useMemo< ChatDetails >(
+		() => ( { websiteId: state.supportChat.websiteId, siteUrl: state.supportChat.siteUrl, plan: state.licence.plan, version: state.version } ),
+		[ state.supportChat.websiteId, state.supportChat.siteUrl, state.licence.plan, state.version ]
+	);
+
+	useEffect( () => resumeChat( details ), [ details ] );
+
+	const pageLink = ( label: string ) => (
+		<TextLink href={ state.urls.support } target="_blank" rel="noreferrer">
+			{ label }
+		</TextLink>
+	);
+	if ( ! chatAvailable( details ) ) {
+		return pageLink( __( 'Chat with support', 'brickmoat' ) );
+	}
+	if ( status === 'failed' ) {
+		return (
+			<span role="status">
+				{ __( 'The chat could not open here.', 'brickmoat' ) } { pageLink( __( 'Open it in a new tab', 'brickmoat' ) ) }
+			</span>
+		);
+	}
+	return (
+		<Button
+			variant="link"
+			className="text-12"
+			busy={ status === 'opening' }
+			onClick={ () => {
+				setStatus( 'opening' );
+				openChat( details ).then(
+					() => setStatus( 'idle' ),
+					() => setStatus( 'failed' )
+				);
+			} }
+		>
+			{ status === 'opening' ? __( 'Opening chat…', 'brickmoat' ) : __( 'Chat with support', 'brickmoat' ) }
+		</Button>
 	);
 }
 

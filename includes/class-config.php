@@ -20,10 +20,17 @@ final class Config {
 	const PRODUCTION_API_BASE = 'https://woo.brickmoat.com/api/v1';
 
 	/**
-	 * Brickmoat's support chat, a page hosted by Crisp. It is only ever a link the
-	 * administrator can follow: the plugin loads nothing from it and sends nothing to it.
+	 * Brickmoat's support chat runs on Crisp. Nothing is loaded from Crisp until an administrator
+	 * presses "Chat with support" on a Brickmoat screen (see src/admin/support-chat.ts). The ID is
+	 * public: it is in the page of every site that shows this chat.
 	 */
-	const SUPPORT_CHAT_URL = 'https://go.crisp.chat/chat/embed/?website_id=d95a4503-95df-4269-bd8e-abdce9051df5';
+	const SUPPORT_CHAT_ID = 'd95a4503-95df-4269-bd8e-abdce9051df5';
+
+	/**
+	 * Crisp's own page for the same chat, offered in a new tab when the chat cannot open inside
+	 * WordPress (for example because an ad blocker stops it).
+	 */
+	const SUPPORT_CHAT_URL = 'https://go.crisp.chat/chat/embed/?website_id=' . self::SUPPORT_CHAT_ID;
 
 	/**
 	 * Base URL of the Brickmoat API, without a trailing slash.

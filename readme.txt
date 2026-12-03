@@ -4,7 +4,7 @@ Tags: woocommerce, card testing, fraud prevention, checkout security, bot protec
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,7 +108,7 @@ Yes. A shopper without JavaScript looks a little more suspicious but is not bloc
 
 == External services ==
 
-The free plugin makes no calls to outside services unless you turn on one of the following.
+The free plugin makes no calls to outside services unless you turn on, or press, one of the following.
 
 = Brickmoat service (only with a Pro licence key) =
 
@@ -123,9 +123,15 @@ If you enter a licence key, the plugin talks to the Brickmoat service at `https:
 
 The service is provided by Brickmoat: [terms of service](https://woo.brickmoat.com/terms), [privacy policy](https://woo.brickmoat.com/privacy).
 
-= Support chat (only if you follow the "Chat with support" link) =
+= Support chat (only after you press "Chat with support") =
 
-Every Brickmoat screen has a "Chat with support" link at the bottom. It is an ordinary link: it opens Brickmoat's support chat, a page hosted by Crisp at `go.crisp.chat`, in a new browser tab. The plugin loads nothing from Crisp inside your dashboard and sends it nothing; Crisp only receives what your browser sends when you open that page and what you write in the chat. Crisp is provided by Crisp IM SAS: [terms](https://crisp.chat/en/terms/), [privacy policy](https://crisp.chat/en/privacy/).
+Every Brickmoat screen has a "Chat with support" button at the bottom. Nothing is loaded from Crisp, and nothing is sent to it, until you press that button. When you do, your browser loads Brickmoat's support chat from Crisp at `client.crisp.chat` and opens it in the bottom-right corner of the screen. From then on Crisp receives:
+
+* what your browser sends to any website it visits: its internet address, the browser's type and language, and the address and title of the Brickmoat screen you are on;
+* your store's address, your Brickmoat plan and the plugin version, so that support knows which store is asking;
+* what you write in the chat, and your email address if you give it.
+
+Crisp keeps a cookie in your browser so the conversation is still there when you come back. Once opened, the chat stays available on Brickmoat's screens until you close that browser tab. It is never loaded on other admin pages or on your shop, and your shoppers never see it. If the chat cannot load (for example because an ad blocker stops it), Brickmoat offers Crisp's own chat page at `go.crisp.chat` in a new tab instead. Crisp is provided by Crisp IM SAS: [terms](https://crisp.chat/en/terms/), [privacy policy](https://crisp.chat/en/privacy/).
 
 = Slack (only if you paste a Slack webhook address) =
 
@@ -145,6 +151,9 @@ By default the "I'm human" check is Brickmoat's own and contacts no one. If you 
 
 == Changelog ==
 
+= 1.0.2 =
+* "Chat with support" now opens the chat in the corner of the Brickmoat screen instead of a new tab. Nothing is loaded from the chat service until you press it; "External services" lists what it receives.
+
 = 1.0.1 =
 * Brickmoat's screens open faster: the first data each screen shows now comes with the page, using WordPress's own preloading, instead of two more requests to your server.
 * New: a "Chat with support" link at the bottom of every Brickmoat screen. It opens Brickmoat's support chat in a new tab; nothing is loaded from it inside WordPress.
@@ -153,6 +162,9 @@ By default the "I'm human" check is Brickmoat's own and contacts no one. If you 
 * First release: protection on every checkout route, failed-card limits, automatic lockdown, junk-order cleanup, email and Slack alerts, a downloadable attack report, the event log, and the optional Pro service.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+"Chat with support" now opens inside the Brickmoat screen. Nothing is loaded from the chat service until you press it.
 
 = 1.0.1 =
 Brickmoat's screens open faster, and every screen has a link to chat with support.

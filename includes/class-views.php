@@ -38,6 +38,11 @@ final class Views {
 			),
 			'timezone'        => wp_timezone_string(),
 			'urls'            => self::urls(),
+			// Only used if the administrator presses "Chat with support"; until then nothing is sent.
+			'supportChat'     => array(
+				'websiteId' => Config::SUPPORT_CHAT_ID,
+				'siteUrl'   => home_url(),
+			),
 			'development'     => Config::is_development(),
 		);
 	}

@@ -99,6 +99,8 @@ function state(): PluginState {
 		currency: { code: 'USD', symbol: '$' },
 		timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 		urls: { privacyPolicyEdit: '#', exportPersonalData: '#', erasePersonalData: '#', orders: '#', upgrade: 'https://brickmoat.com/woocommerce', account: 'https://woo.brickmoat.com', support: 'https://go.crisp.chat/chat/embed/?website_id=d95a4503-95df-4269-bd8e-abdce9051df5' },
+		// Sample screens never load the chat; the footer shows the plain link instead.
+		supportChat: { websiteId: '', siteUrl: 'https://example.com' },
 		development: false,
 	};
 }

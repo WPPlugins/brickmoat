@@ -96,7 +96,14 @@ export interface PluginState {
   currency: { code: string; symbol: string };
   /** Site timezone as an IANA name or offset, for showing local times. */
   timezone: string;
+  /** `support` is Crisp's own chat page, the fallback when the chat cannot open inside WordPress. */
   urls: { privacyPolicyEdit: string; exportPersonalData: string; erasePersonalData: string; orders: string; upgrade: string; account: string; support: string };
+  /**
+   * Brickmoat's support chat (Crisp). Nothing loads from it until the administrator presses
+   * "Chat with support". `siteUrl` is the store's address, passed to the chat so support knows
+   * which store is asking.
+   */
+  supportChat: { websiteId: string; siteUrl: string };
   /** True when the plugin talks to a development API (shown as a small note). */
   development: boolean;
 }
