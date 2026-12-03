@@ -1,0 +1,105 @@
+/*
+ * A reset for Brickmoat's screens inside the WordPress admin, where Tailwind's global
+ * reset must not run. Everything is scoped to .brickmoat-admin and wrapped in :where()
+ * so it stays weaker than any utility class, yet still wins over WordPress's
+ * element-level admin styles (p, h2, ul, code, table…).
+ */
+.brickmoat-admin {
+  box-sizing: border-box;
+  color: var(--bm-text);
+  font-family: var(--bm-font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+.brickmoat-admin :where(*, *::before, *::after) {
+  box-sizing: border-box;
+  border: 0 solid var(--bm-border);
+}
+
+.brickmoat-admin :where(h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure, fieldset, legend, blockquote) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.brickmoat-admin :where(ul, ol) {
+  list-style: none;
+}
+
+.brickmoat-admin :where(a) {
+  color: var(--bm-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  box-shadow: none;
+  outline: none;
+}
+.brickmoat-admin :where(a:hover) {
+  color: var(--bm-accent-hover);
+}
+
+.brickmoat-admin :where(button, input, select, textarea) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.brickmoat-admin :where(button) {
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+.brickmoat-admin :where(button:disabled) {
+  cursor: default;
+}
+
+.brickmoat-admin :where(table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+  text-indent: 0;
+}
+.brickmoat-admin :where(th, td) {
+  padding: 0;
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+.brickmoat-admin :where(code, kbd, pre) {
+  padding: 0;
+  background: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.93em;
+}
+
+.brickmoat-admin :where(svg, img) {
+  display: block;
+  max-width: 100%;
+}
+
+.brickmoat-admin :where(strong, b) {
+  font-weight: 600;
+}
+
+/* One visible focus style for everything, replacing WordPress's blue glow inside our screens. */
+.brickmoat-admin :where(a, button, input, select, textarea, [tabindex]):focus {
+  box-shadow: none;
+}
+.brickmoat-admin :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--bm-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brickmoat-admin :where(*, *::before, *::after) {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

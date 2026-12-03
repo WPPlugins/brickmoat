@@ -1,0 +1,1687 @@
+/* inter-cyrillic-ext-wght-normal */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/inter-cyrillic-ext-wght-normal.b5cdd476.woff2) format('woff2-variations');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* inter-cyrillic-wght-normal */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/inter-cyrillic-wght-normal.49594fb5.woff2) format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* inter-greek-ext-wght-normal */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/inter-greek-ext-wght-normal.f4df85d1.woff2) format('woff2-variations');
+  unicode-range: U+1F00-1FFF;
+}
+
+/* inter-greek-wght-normal */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/inter-greek-wght-normal.4f908aee.woff2) format('woff2-variations');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+
+/* inter-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/inter-vietnamese-wght-normal.ab4bb8dc.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* inter-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/inter-latin-ext-wght-normal.8bff79fb.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* inter-latin-wght-normal */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(fonts/inter-latin-wght-normal.4f2981d8.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/*
+ * Brickmoat design tokens.
+ *
+ * Brand: the same mark and green as Brickmoat on Shopify (#0C7A5A on light, #2FBD8B on
+ * its dark surfaces). Layout, type and the meaning of colour follow the "Brickmoat for
+ * WooCommerce" design: warm neutral ground, green = protected, amber = attack,
+ * red = a stopped attempt, 10px card corners, hairline borders, no gradients.
+ *
+ * Declared on :root for the web app and on .brickmoat-admin for the plugin's screens,
+ * so nothing depends on, or leaks into, WordPress's own admin styles. Dark values apply
+ * to anything inside [data-bm-theme="dark"].
+ */
+:root,
+.brickmoat-admin {
+  --bm-bg: #f6f6f3;
+  --bm-surface: #ffffff;
+  --bm-surface-hover: #fafaf8;
+  --bm-chip: #f1f0ec;
+  --bm-border: #e5e3dd;
+  --bm-border-soft: #efede8;
+  --bm-border-strong: #d6d4ce;
+  --bm-track: #c9c7c1;
+
+  --bm-text: #1b1b18;
+  --bm-muted: #5e5d58;
+  --bm-faint: #6b6a64;
+
+  /* Brand green: actions, links, selected states. */
+  --bm-accent: #0c7a5a;
+  --bm-accent-hover: #085c44;
+  --bm-accent-soft: #e4f3ee;
+  --bm-accent-tint: #f2f8f6;
+  --bm-on-accent: #ffffff;
+
+  /* Green: protected, allowed. */
+  --bm-ok: #085c44;
+  --bm-ok-strong: #0c7a5a;
+  --bm-ok-soft: #e4f3ee;
+
+  /* Amber: attack, lockdown, a shopper who was checked. */
+  --bm-attack: #8a3f06;
+  --bm-attack-strong: #b45309;
+  --bm-attack-soft: #fdf0e1;
+  --bm-attack-tint: #fdf6ec;
+  --bm-attack-border: #f1d9b5;
+
+  /* Red: an attempt that was stopped. */
+  --bm-blocked: #9b1c14;
+  --bm-blocked-soft: #fbeae8;
+
+  /* Charts. Allowed and blocked differ in lightness as well as hue. */
+  --bm-chart-allowed: #9cc7b6;
+  --bm-chart-blocked: #d97706;
+  --bm-chart-checked: #e9c46a;
+  --bm-chart-line: #5e9c86;
+  --bm-chart-grid: #efede8;
+  --bm-chart-axis: #6b6a64;
+  --bm-chart-baseline: #8a8984;
+
+  --bm-focus: #2457d6;
+  --bm-shadow-pop: 0 8px 28px rgba(27, 27, 24, 0.14), 0 0 0 1px rgba(27, 27, 24, 0.06);
+  --bm-overlay: rgba(27, 27, 24, 0.45);
+
+  --bm-radius: 10px;
+  --bm-radius-control: 6px;
+  --bm-font: var(--font-inter, 'Inter Variable'), Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  color-scheme: light;
+}
+
+[data-bm-theme='dark'],
+[data-bm-theme='dark'] .brickmoat-admin,
+.brickmoat-admin[data-bm-theme='dark'] {
+  --bm-bg: #0e1513;
+  --bm-surface: #141d1a;
+  --bm-surface-hover: #19241f;
+  --bm-chip: #1e2b26;
+  --bm-border: #24312c;
+  --bm-border-soft: #1d2924;
+  --bm-border-strong: #364740;
+  --bm-track: #3c4d46;
+
+  --bm-text: #eef3f0;
+  --bm-muted: #a6b5ae;
+  --bm-faint: #94a59d;
+
+  --bm-accent: #2fbd8b;
+  --bm-accent-hover: #4dcb9d;
+  --bm-accent-soft: #16302a;
+  --bm-accent-tint: #122520;
+  --bm-on-accent: #04140c;
+
+  --bm-ok: #7adcb4;
+  --bm-ok-strong: #2fbd8b;
+  --bm-ok-soft: #16302a;
+
+  --bm-attack: #f6bb74;
+  --bm-attack-strong: #f59e0b;
+  --bm-attack-soft: #33240f;
+  --bm-attack-tint: #251b0d;
+  --bm-attack-border: #5a4320;
+
+  --bm-blocked: #f6a79f;
+  --bm-blocked-soft: #3a1b18;
+
+  --bm-chart-allowed: #3f7362;
+  --bm-chart-blocked: #f59e0b;
+  --bm-chart-checked: #c9a544;
+  --bm-chart-line: #6fb9a0;
+  --bm-chart-grid: #1f2c27;
+  --bm-chart-axis: #94a59d;
+  --bm-chart-baseline: #7f9088;
+
+  --bm-focus: #8fb0ff;
+  --bm-shadow-pop: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --bm-overlay: rgba(4, 10, 8, 0.66);
+
+  color-scheme: dark;
+}
+
+/*
+ * A reset for Brickmoat's screens inside the WordPress admin, where Tailwind's global
+ * reset must not run. Everything is scoped to .brickmoat-admin and wrapped in :where()
+ * so it stays weaker than any utility class, yet still wins over WordPress's
+ * element-level admin styles (p, h2, ul, code, table…).
+ */
+.brickmoat-admin {
+  box-sizing: border-box;
+  color: var(--bm-text);
+  font-family: var(--bm-font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+.brickmoat-admin :where(*, *::before, *::after) {
+  box-sizing: border-box;
+  border: 0 solid var(--bm-border);
+}
+
+.brickmoat-admin :where(h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure, fieldset, legend, blockquote) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.brickmoat-admin :where(ul, ol) {
+  list-style: none;
+}
+
+.brickmoat-admin :where(a) {
+  color: var(--bm-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  box-shadow: none;
+  outline: none;
+}
+.brickmoat-admin :where(a:hover) {
+  color: var(--bm-accent-hover);
+}
+
+.brickmoat-admin :where(button, input, select, textarea) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.brickmoat-admin :where(button) {
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+.brickmoat-admin :where(button:disabled) {
+  cursor: default;
+}
+
+.brickmoat-admin :where(table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+  text-indent: 0;
+}
+.brickmoat-admin :where(th, td) {
+  padding: 0;
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+.brickmoat-admin :where(code, kbd, pre) {
+  padding: 0;
+  background: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.93em;
+}
+
+.brickmoat-admin :where(svg, img) {
+  display: block;
+  max-width: 100%;
+}
+
+.brickmoat-admin :where(strong, b) {
+  font-weight: 600;
+}
+
+/* One visible focus style for everything, replacing WordPress's blue glow inside our screens. */
+.brickmoat-admin :where(a, button, input, select, textarea, [tabindex]):focus {
+  box-shadow: none;
+}
+.brickmoat-admin :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--bm-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brickmoat-admin :where(*, *::before, *::after) {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/*
+ * Styles for Brickmoat's screens in the WordPress admin.
+ * The design tokens, the scoped reset and the Inter font are imported in index.tsx.
+ * Every utility below is emitted as `.brickmoat-admin .class`, so nothing here can
+ * affect the rest of the admin.
+ */
+*, ::before, ::after {
+	--tw-border-spacing-x: 0;
+	--tw-border-spacing-y: 0;
+	--tw-translate-x: 0;
+	--tw-translate-y: 0;
+	--tw-rotate: 0;
+	--tw-skew-x: 0;
+	--tw-skew-y: 0;
+	--tw-scale-x: 1;
+	--tw-scale-y: 1;
+	--tw-pan-x:  ;
+	--tw-pan-y:  ;
+	--tw-pinch-zoom:  ;
+	--tw-scroll-snap-strictness: proximity;
+	--tw-gradient-from-position:  ;
+	--tw-gradient-via-position:  ;
+	--tw-gradient-to-position:  ;
+	--tw-ordinal:  ;
+	--tw-slashed-zero:  ;
+	--tw-numeric-figure:  ;
+	--tw-numeric-spacing:  ;
+	--tw-numeric-fraction:  ;
+	--tw-ring-inset:  ;
+	--tw-ring-offset-width: 0px;
+	--tw-ring-offset-color: #fff;
+	--tw-ring-color: rgb(59 130 246 / 0.5);
+	--tw-ring-offset-shadow: 0 0 #0000;
+	--tw-ring-shadow: 0 0 #0000;
+	--tw-shadow: 0 0 #0000;
+	--tw-shadow-colored: 0 0 #0000;
+	--tw-blur:  ;
+	--tw-brightness:  ;
+	--tw-contrast:  ;
+	--tw-grayscale:  ;
+	--tw-hue-rotate:  ;
+	--tw-invert:  ;
+	--tw-saturate:  ;
+	--tw-sepia:  ;
+	--tw-drop-shadow:  ;
+	--tw-backdrop-blur:  ;
+	--tw-backdrop-brightness:  ;
+	--tw-backdrop-contrast:  ;
+	--tw-backdrop-grayscale:  ;
+	--tw-backdrop-hue-rotate:  ;
+	--tw-backdrop-invert:  ;
+	--tw-backdrop-opacity:  ;
+	--tw-backdrop-saturate:  ;
+	--tw-backdrop-sepia:  ;
+	--tw-contain-size:  ;
+	--tw-contain-layout:  ;
+	--tw-contain-paint:  ;
+	--tw-contain-style:  ;
+}
+::backdrop {
+	--tw-border-spacing-x: 0;
+	--tw-border-spacing-y: 0;
+	--tw-translate-x: 0;
+	--tw-translate-y: 0;
+	--tw-rotate: 0;
+	--tw-skew-x: 0;
+	--tw-skew-y: 0;
+	--tw-scale-x: 1;
+	--tw-scale-y: 1;
+	--tw-pan-x:  ;
+	--tw-pan-y:  ;
+	--tw-pinch-zoom:  ;
+	--tw-scroll-snap-strictness: proximity;
+	--tw-gradient-from-position:  ;
+	--tw-gradient-via-position:  ;
+	--tw-gradient-to-position:  ;
+	--tw-ordinal:  ;
+	--tw-slashed-zero:  ;
+	--tw-numeric-figure:  ;
+	--tw-numeric-spacing:  ;
+	--tw-numeric-fraction:  ;
+	--tw-ring-inset:  ;
+	--tw-ring-offset-width: 0px;
+	--tw-ring-offset-color: #fff;
+	--tw-ring-color: rgb(59 130 246 / 0.5);
+	--tw-ring-offset-shadow: 0 0 #0000;
+	--tw-ring-shadow: 0 0 #0000;
+	--tw-shadow: 0 0 #0000;
+	--tw-shadow-colored: 0 0 #0000;
+	--tw-blur:  ;
+	--tw-brightness:  ;
+	--tw-contrast:  ;
+	--tw-grayscale:  ;
+	--tw-hue-rotate:  ;
+	--tw-invert:  ;
+	--tw-saturate:  ;
+	--tw-sepia:  ;
+	--tw-drop-shadow:  ;
+	--tw-backdrop-blur:  ;
+	--tw-backdrop-brightness:  ;
+	--tw-backdrop-contrast:  ;
+	--tw-backdrop-grayscale:  ;
+	--tw-backdrop-hue-rotate:  ;
+	--tw-backdrop-invert:  ;
+	--tw-backdrop-opacity:  ;
+	--tw-backdrop-saturate:  ;
+	--tw-backdrop-sepia:  ;
+	--tw-contain-size:  ;
+	--tw-contain-layout:  ;
+	--tw-contain-paint:  ;
+	--tw-contain-style:  ;
+}
+.container {
+	width: 100%;
+}
+@media (min-width: 640px) {
+	.container {
+		max-width: 640px;
+	}
+}
+@media (min-width: 768px) {
+	.container {
+		max-width: 768px;
+	}
+}
+@media (min-width: 1024px) {
+	.container {
+		max-width: 1024px;
+	}
+}
+@media (min-width: 1280px) {
+	.container {
+		max-width: 1280px;
+	}
+}
+@media (min-width: 1536px) {
+	.container {
+		max-width: 1536px;
+	}
+}
+.brickmoat-admin .sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+.brickmoat-admin .pointer-events-none {
+	pointer-events: none;
+}
+.brickmoat-admin .visible {
+	visibility: visible;
+}
+.brickmoat-admin .invisible {
+	visibility: hidden;
+}
+.brickmoat-admin .fixed {
+	position: fixed;
+}
+.brickmoat-admin .absolute {
+	position: absolute;
+}
+.brickmoat-admin .relative {
+	position: relative;
+}
+.brickmoat-admin .inset-0 {
+	inset: 0px;
+}
+.brickmoat-admin .left-1\/2 {
+	right: 50%;
+}
+.brickmoat-admin .top-1\/2 {
+	top: 50%;
+}
+.brickmoat-admin .top-\[-3px\] {
+	top: -3px;
+}
+.brickmoat-admin .z-\[100000\] {
+	z-index: 100000;
+}
+.brickmoat-admin .z-\[100001\] {
+	z-index: 100001;
+}
+.brickmoat-admin .col-span-2 {
+	grid-column: span 2 / span 2;
+}
+.brickmoat-admin .m-0 {
+	margin: 0px;
+}
+.brickmoat-admin .mx-auto {
+	margin-right: auto;
+	margin-left: auto;
+}
+.brickmoat-admin .-mb-px {
+	margin-bottom: -1px;
+}
+.brickmoat-admin .-mr-1\.5 {
+	margin-left: -0.375rem;
+}
+.brickmoat-admin .-mt-1\.5 {
+	margin-top: -0.375rem;
+}
+.brickmoat-admin .mb-1 {
+	margin-bottom: 0.25rem;
+}
+.brickmoat-admin .mb-2 {
+	margin-bottom: 0.5rem;
+}
+.brickmoat-admin .mb-2\.5 {
+	margin-bottom: 0.625rem;
+}
+.brickmoat-admin .ml-auto {
+	margin-right: auto;
+}
+.brickmoat-admin .mt-0\.5 {
+	margin-top: 0.125rem;
+}
+.brickmoat-admin .mt-1 {
+	margin-top: 0.25rem;
+}
+.brickmoat-admin .mt-1\.5 {
+	margin-top: 0.375rem;
+}
+.brickmoat-admin .mt-2 {
+	margin-top: 0.5rem;
+}
+.brickmoat-admin .mt-2\.5 {
+	margin-top: 0.625rem;
+}
+.brickmoat-admin .mt-3 {
+	margin-top: 0.75rem;
+}
+.brickmoat-admin .mt-4 {
+	margin-top: 1rem;
+}
+.brickmoat-admin .mt-\[2px\] {
+	margin-top: 2px;
+}
+.brickmoat-admin .mt-px {
+	margin-top: 1px;
+}
+.brickmoat-admin .block {
+	display: block;
+}
+.brickmoat-admin .inline-block {
+	display: inline-block;
+}
+.brickmoat-admin .inline {
+	display: inline;
+}
+.brickmoat-admin .flex {
+	display: flex;
+}
+.brickmoat-admin .inline-flex {
+	display: inline-flex;
+}
+.brickmoat-admin .table {
+	display: table;
+}
+.brickmoat-admin .grid {
+	display: grid;
+}
+.brickmoat-admin .hidden {
+	display: none;
+}
+.brickmoat-admin .h-1\.5 {
+	height: 0.375rem;
+}
+.brickmoat-admin .h-10 {
+	height: 2.5rem;
+}
+.brickmoat-admin .h-2 {
+	height: 0.5rem;
+}
+.brickmoat-admin .h-2\.5 {
+	height: 0.625rem;
+}
+.brickmoat-admin .h-3\.5 {
+	height: 0.875rem;
+}
+.brickmoat-admin .h-32 {
+	height: 8rem;
+}
+.brickmoat-admin .h-40 {
+	height: 10rem;
+}
+.brickmoat-admin .h-6 {
+	height: 1.5rem;
+}
+.brickmoat-admin .h-8 {
+	height: 2rem;
+}
+.brickmoat-admin .h-9 {
+	height: 2.25rem;
+}
+.brickmoat-admin .h-\[1\.5px\] {
+	height: 1.5px;
+}
+.brickmoat-admin .h-\[110px\] {
+	height: 110px;
+}
+.brickmoat-admin .h-\[112px\] {
+	height: 112px;
+}
+.brickmoat-admin .h-\[118px\] {
+	height: 118px;
+}
+.brickmoat-admin .h-\[132px\] {
+	height: 132px;
+}
+.brickmoat-admin .h-\[18px\] {
+	height: 18px;
+}
+.brickmoat-admin .h-\[200px\] {
+	height: 200px;
+}
+.brickmoat-admin .h-\[260px\] {
+	height: 260px;
+}
+.brickmoat-admin .h-\[280px\] {
+	height: 280px;
+}
+.brickmoat-admin .h-\[300px\] {
+	height: 300px;
+}
+.brickmoat-admin .h-\[320px\] {
+	height: 320px;
+}
+.brickmoat-admin .h-\[340px\] {
+	height: 340px;
+}
+.brickmoat-admin .h-\[7px\] {
+	height: 7px;
+}
+.brickmoat-admin .h-auto {
+	height: auto;
+}
+.brickmoat-admin .h-full {
+	height: 100%;
+}
+.brickmoat-admin .max-h-\[320px\] {
+	max-height: 320px;
+}
+.brickmoat-admin .max-h-\[calc\(100vh-32px\)\] {
+	max-height: calc(100vh - 32px);
+}
+.brickmoat-admin .min-h-0 {
+	min-height: 0px;
+}
+.brickmoat-admin .min-h-\[36px\] {
+	min-height: 36px;
+}
+.brickmoat-admin .min-h-\[38px\] {
+	min-height: 38px;
+}
+.brickmoat-admin .min-h-\[40px\] {
+	min-height: 40px;
+}
+.brickmoat-admin .min-h-\[42px\] {
+	min-height: 42px;
+}
+.brickmoat-admin .w-1 {
+	width: 0.25rem;
+}
+.brickmoat-admin .w-2 {
+	width: 0.5rem;
+}
+.brickmoat-admin .w-2\.5 {
+	width: 0.625rem;
+}
+.brickmoat-admin .w-3 {
+	width: 0.75rem;
+}
+.brickmoat-admin .w-3\.5 {
+	width: 0.875rem;
+}
+.brickmoat-admin .w-9 {
+	width: 2.25rem;
+}
+.brickmoat-admin .w-\[130px\] {
+	width: 130px;
+}
+.brickmoat-admin .w-\[18px\] {
+	width: 18px;
+}
+.brickmoat-admin .w-\[280px\] {
+	width: 280px;
+}
+.brickmoat-admin .w-\[30\%\] {
+	width: 30%;
+}
+.brickmoat-admin .w-\[300px\] {
+	width: 300px;
+}
+.brickmoat-admin .w-\[320px\] {
+	width: 320px;
+}
+.brickmoat-admin .w-\[34px\] {
+	width: 34px;
+}
+.brickmoat-admin .w-\[42px\] {
+	width: 42px;
+}
+.brickmoat-admin .w-\[7px\] {
+	width: 7px;
+}
+.brickmoat-admin .w-\[calc\(100vw-32px\)\] {
+	width: calc(100vw - 32px);
+}
+.brickmoat-admin .w-auto {
+	width: auto;
+}
+.brickmoat-admin .w-full {
+	width: 100%;
+}
+.brickmoat-admin .min-w-0 {
+	min-width: 0px;
+}
+.brickmoat-admin .max-w-\[320px\] {
+	max-width: 320px;
+}
+.brickmoat-admin .max-w-\[420px\] {
+	max-width: 420px;
+}
+.brickmoat-admin .max-w-\[440px\] {
+	max-width: 440px;
+}
+.brickmoat-admin .max-w-\[460px\] {
+	max-width: 460px;
+}
+.brickmoat-admin .max-w-\[480px\] {
+	max-width: 480px;
+}
+.brickmoat-admin .max-w-\[560px\] {
+	max-width: 560px;
+}
+.brickmoat-admin .max-w-\[620px\] {
+	max-width: 620px;
+}
+.brickmoat-admin .max-w-\[640px\] {
+	max-width: 640px;
+}
+.brickmoat-admin .max-w-\[660px\] {
+	max-width: 660px;
+}
+.brickmoat-admin .max-w-\[680px\] {
+	max-width: 680px;
+}
+.brickmoat-admin .max-w-\[920px\] {
+	max-width: 920px;
+}
+.brickmoat-admin .max-w-full {
+	max-width: 100%;
+}
+.brickmoat-admin .flex-1 {
+	flex: 1 1 0%;
+}
+.brickmoat-admin .flex-\[1_1_460px\] {
+	flex: 1 1 460px;
+}
+.brickmoat-admin .flex-\[30\] {
+	flex: 30;
+}
+.brickmoat-admin .flex-\[40\] {
+	flex: 40;
+}
+.brickmoat-admin .shrink-0 {
+	flex-shrink: 0;
+}
+.brickmoat-admin .-translate-x-1\/2 {
+	--tw-translate-x: -50%;
+	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.brickmoat-admin .-translate-y-1\/2 {
+	--tw-translate-y: -50%;
+	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.brickmoat-admin .translate-x-\[3px\] {
+	--tw-translate-x: 3px;
+	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@keyframes bm-fade {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.brickmoat-admin .animate-bm-fade {
+	animation: bm-fade 0.4s ease-out both;
+}
+@keyframes bm-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.brickmoat-admin .animate-bm-in {
+	animation: bm-in 0.15s ease-out both;
+}
+@keyframes bm-pop {
+	from {
+		opacity: 0;
+		transform: translate(50%, -48%) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translate(50%, -50%) scale(1);
+	}
+}
+.brickmoat-admin .animate-bm-pop {
+	animation: bm-pop 0.18s ease-out both;
+}
+@keyframes bm-pulse {
+	0%, 100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.45;
+	}
+}
+.brickmoat-admin .animate-bm-pulse {
+	animation: bm-pulse 1.6s ease-in-out infinite;
+}
+@keyframes spin {
+	to {
+		transform: rotate(-360deg);
+	}
+}
+.brickmoat-admin .animate-spin {
+	animation: spin 1s linear infinite;
+}
+.brickmoat-admin .cursor-default {
+	cursor: default;
+}
+.brickmoat-admin .cursor-pointer {
+	cursor: pointer;
+}
+.brickmoat-admin .resize-y {
+	resize: vertical;
+}
+.brickmoat-admin .scroll-mt-12 {
+	scroll-margin-top: 3rem;
+}
+.brickmoat-admin .appearance-none {
+	-webkit-appearance: none;
+	   -moz-appearance: none;
+	        appearance: none;
+}
+.brickmoat-admin .grid-cols-\[auto_minmax\(0\2c 1fr\)\] {
+	grid-template-columns: auto minmax(0,1fr);
+}
+.brickmoat-admin .grid-cols-\[minmax\(0\2c 1fr\)_44px\] {
+	grid-template-columns: minmax(0,1fr) 44px;
+}
+.brickmoat-admin .flex-row {
+	flex-direction: row;
+}
+.brickmoat-admin .flex-col {
+	flex-direction: column;
+}
+.brickmoat-admin .flex-wrap {
+	flex-wrap: wrap;
+}
+.brickmoat-admin .items-start {
+	align-items: flex-start;
+}
+.brickmoat-admin .items-end {
+	align-items: flex-end;
+}
+.brickmoat-admin .items-center {
+	align-items: center;
+}
+.brickmoat-admin .items-baseline {
+	align-items: baseline;
+}
+.brickmoat-admin .items-stretch {
+	align-items: stretch;
+}
+.brickmoat-admin .justify-end {
+	justify-content: flex-end;
+}
+.brickmoat-admin .justify-center {
+	justify-content: center;
+}
+.brickmoat-admin .justify-between {
+	justify-content: space-between;
+}
+.brickmoat-admin .gap-0\.5 {
+	gap: 0.125rem;
+}
+.brickmoat-admin .gap-1 {
+	gap: 0.25rem;
+}
+.brickmoat-admin .gap-1\.5 {
+	gap: 0.375rem;
+}
+.brickmoat-admin .gap-2 {
+	gap: 0.5rem;
+}
+.brickmoat-admin .gap-2\.5 {
+	gap: 0.625rem;
+}
+.brickmoat-admin .gap-3 {
+	gap: 0.75rem;
+}
+.brickmoat-admin .gap-3\.5 {
+	gap: 0.875rem;
+}
+.brickmoat-admin .gap-4 {
+	gap: 1rem;
+}
+.brickmoat-admin .gap-5 {
+	gap: 1.25rem;
+}
+.brickmoat-admin .gap-x-3 {
+	-moz-column-gap: 0.75rem;
+	     column-gap: 0.75rem;
+}
+.brickmoat-admin .gap-x-4 {
+	-moz-column-gap: 1rem;
+	     column-gap: 1rem;
+}
+.brickmoat-admin .gap-x-6 {
+	-moz-column-gap: 1.5rem;
+	     column-gap: 1.5rem;
+}
+.brickmoat-admin .gap-x-8 {
+	-moz-column-gap: 2rem;
+	     column-gap: 2rem;
+}
+.brickmoat-admin .gap-y-1 {
+	row-gap: 0.25rem;
+}
+.brickmoat-admin .gap-y-1\.5 {
+	row-gap: 0.375rem;
+}
+.brickmoat-admin .gap-y-2 {
+	row-gap: 0.5rem;
+}
+.brickmoat-admin .gap-y-2\.5 {
+	row-gap: 0.625rem;
+}
+.brickmoat-admin .gap-y-3 {
+	row-gap: 0.75rem;
+}
+.brickmoat-admin .self-start {
+	align-self: flex-start;
+}
+.brickmoat-admin .overflow-hidden {
+	overflow: hidden;
+}
+.brickmoat-admin .overflow-visible {
+	overflow: visible;
+}
+.brickmoat-admin .overflow-x-auto {
+	overflow-x: auto;
+}
+.brickmoat-admin .overflow-y-auto {
+	overflow-y: auto;
+}
+.brickmoat-admin .whitespace-nowrap {
+	white-space: nowrap;
+}
+.brickmoat-admin .rounded-\[2px\] {
+	border-radius: 2px;
+}
+.brickmoat-admin .rounded-\[3px\] {
+	border-radius: 3px;
+}
+.brickmoat-admin .rounded-\[4px\] {
+	border-radius: 4px;
+}
+.brickmoat-admin .rounded-\[6px\] {
+	border-radius: 6px;
+}
+.brickmoat-admin .rounded-\[8px\] {
+	border-radius: 8px;
+}
+.brickmoat-admin .rounded-card {
+	border-radius: var(--bm-radius);
+}
+.brickmoat-admin .rounded-control {
+	border-radius: var(--bm-radius-control);
+}
+.brickmoat-admin .rounded-full {
+	border-radius: 9999px;
+}
+.brickmoat-admin .rounded-l-full {
+	border-top-right-radius: 9999px;
+	border-bottom-right-radius: 9999px;
+}
+.brickmoat-admin .rounded-r-full {
+	border-top-left-radius: 9999px;
+	border-bottom-left-radius: 9999px;
+}
+.brickmoat-admin .border {
+	border-width: 1px;
+}
+.brickmoat-admin .border-0 {
+	border-width: 0px;
+}
+.brickmoat-admin .border-b {
+	border-bottom-width: 1px;
+}
+.brickmoat-admin .border-b-2 {
+	border-bottom-width: 2px;
+}
+.brickmoat-admin .border-l-4 {
+	border-right-width: 4px;
+}
+.brickmoat-admin .border-t {
+	border-top-width: 1px;
+}
+.brickmoat-admin .border-t-2 {
+	border-top-width: 2px;
+}
+.brickmoat-admin .border-solid {
+	border-style: solid;
+}
+.brickmoat-admin .border-dashed {
+	border-style: dashed;
+}
+.brickmoat-admin .border-accent {
+	border-color: var(--bm-accent);
+}
+.brickmoat-admin .border-attack-line {
+	border-color: var(--bm-attack-border);
+}
+.brickmoat-admin .border-line {
+	border-color: var(--bm-border);
+}
+.brickmoat-admin .border-line-soft {
+	border-color: var(--bm-border-soft);
+}
+.brickmoat-admin .border-line-strong {
+	border-color: var(--bm-border-strong);
+}
+.brickmoat-admin .border-transparent {
+	border-color: transparent;
+}
+.brickmoat-admin .border-l-attack-strong {
+	border-right-color: var(--bm-attack-strong);
+}
+.brickmoat-admin .border-l-ok-strong {
+	border-right-color: var(--bm-ok-strong);
+}
+.brickmoat-admin .bg-accent {
+	background-color: var(--bm-accent);
+}
+.brickmoat-admin .bg-accent-soft {
+	background-color: var(--bm-accent-soft);
+}
+.brickmoat-admin .bg-accent-tint {
+	background-color: var(--bm-accent-tint);
+}
+.brickmoat-admin .bg-attack-soft {
+	background-color: var(--bm-attack-soft);
+}
+.brickmoat-admin .bg-attack-strong {
+	background-color: var(--bm-attack-strong);
+}
+.brickmoat-admin .bg-attack-tint {
+	background-color: var(--bm-attack-tint);
+}
+.brickmoat-admin .bg-blocked-soft {
+	background-color: var(--bm-blocked-soft);
+}
+.brickmoat-admin .bg-chip {
+	background-color: var(--bm-chip);
+}
+.brickmoat-admin .bg-current {
+	background-color: currentColor;
+}
+.brickmoat-admin .bg-ink {
+	background-color: var(--bm-text);
+}
+.brickmoat-admin .bg-line-soft {
+	background-color: var(--bm-border-soft);
+}
+.brickmoat-admin .bg-ok-soft {
+	background-color: var(--bm-ok-soft);
+}
+.brickmoat-admin .bg-ok-strong {
+	background-color: var(--bm-ok-strong);
+}
+.brickmoat-admin .bg-overlay {
+	background-color: var(--bm-overlay);
+}
+.brickmoat-admin .bg-surface {
+	background-color: var(--bm-surface);
+}
+.brickmoat-admin .bg-surface-hover {
+	background-color: var(--bm-surface-hover);
+}
+.brickmoat-admin .bg-track {
+	background-color: var(--bm-track);
+}
+.brickmoat-admin .bg-transparent {
+	background-color: transparent;
+}
+.brickmoat-admin .bg-white {
+	--tw-bg-opacity: 1;
+	background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.brickmoat-admin .bg-\[length\:16px_16px\] {
+	background-size: 16px 16px;
+}
+.brickmoat-admin .bg-\[right_10px_center\] {
+	background-position: left 10px center;
+}
+.brickmoat-admin .bg-no-repeat {
+	background-repeat: no-repeat;
+}
+.brickmoat-admin .p-0 {
+	padding: 0px;
+}
+.brickmoat-admin .p-0\.5 {
+	padding: 0.125rem;
+}
+.brickmoat-admin .p-3\.5 {
+	padding: 0.875rem;
+}
+.brickmoat-admin .p-5 {
+	padding: 1.25rem;
+}
+.brickmoat-admin .p-6 {
+	padding: 1.5rem;
+}
+.brickmoat-admin .p-7 {
+	padding: 1.75rem;
+}
+.brickmoat-admin .p-\[22px\] {
+	padding: 22px;
+}
+.brickmoat-admin .p-\[2px\] {
+	padding: 2px;
+}
+.brickmoat-admin .px-0 {
+	padding-right: 0px;
+	padding-left: 0px;
+}
+.brickmoat-admin .px-2 {
+	padding-right: 0.5rem;
+	padding-left: 0.5rem;
+}
+.brickmoat-admin .px-2\.5 {
+	padding-right: 0.625rem;
+	padding-left: 0.625rem;
+}
+.brickmoat-admin .px-3 {
+	padding-right: 0.75rem;
+	padding-left: 0.75rem;
+}
+.brickmoat-admin .px-3\.5 {
+	padding-right: 0.875rem;
+	padding-left: 0.875rem;
+}
+.brickmoat-admin .px-4 {
+	padding-right: 1rem;
+	padding-left: 1rem;
+}
+.brickmoat-admin .px-5 {
+	padding-right: 1.25rem;
+	padding-left: 1.25rem;
+}
+.brickmoat-admin .px-6 {
+	padding-right: 1.5rem;
+	padding-left: 1.5rem;
+}
+.brickmoat-admin .px-\[22px\] {
+	padding-right: 22px;
+	padding-left: 22px;
+}
+.brickmoat-admin .px-\[7px\] {
+	padding-right: 7px;
+	padding-left: 7px;
+}
+.brickmoat-admin .py-0 {
+	padding-top: 0px;
+	padding-bottom: 0px;
+}
+.brickmoat-admin .py-0\.5 {
+	padding-top: 0.125rem;
+	padding-bottom: 0.125rem;
+}
+.brickmoat-admin .py-1 {
+	padding-top: 0.25rem;
+	padding-bottom: 0.25rem;
+}
+.brickmoat-admin .py-10 {
+	padding-top: 2.5rem;
+	padding-bottom: 2.5rem;
+}
+.brickmoat-admin .py-2 {
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+.brickmoat-admin .py-2\.5 {
+	padding-top: 0.625rem;
+	padding-bottom: 0.625rem;
+}
+.brickmoat-admin .py-3 {
+	padding-top: 0.75rem;
+	padding-bottom: 0.75rem;
+}
+.brickmoat-admin .py-3\.5 {
+	padding-top: 0.875rem;
+	padding-bottom: 0.875rem;
+}
+.brickmoat-admin .py-4 {
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+}
+.brickmoat-admin .py-5 {
+	padding-top: 1.25rem;
+	padding-bottom: 1.25rem;
+}
+.brickmoat-admin .py-6 {
+	padding-top: 1.5rem;
+	padding-bottom: 1.5rem;
+}
+.brickmoat-admin .py-8 {
+	padding-top: 2rem;
+	padding-bottom: 2rem;
+}
+.brickmoat-admin .py-\[11px\] {
+	padding-top: 11px;
+	padding-bottom: 11px;
+}
+.brickmoat-admin .py-\[18px\] {
+	padding-top: 18px;
+	padding-bottom: 18px;
+}
+.brickmoat-admin .py-\[22px\] {
+	padding-top: 22px;
+	padding-bottom: 22px;
+}
+.brickmoat-admin .py-\[3px\] {
+	padding-top: 3px;
+	padding-bottom: 3px;
+}
+.brickmoat-admin .py-px {
+	padding-top: 1px;
+	padding-bottom: 1px;
+}
+.brickmoat-admin .pb-1 {
+	padding-bottom: 0.25rem;
+}
+.brickmoat-admin .pb-1\.5 {
+	padding-bottom: 0.375rem;
+}
+.brickmoat-admin .pb-2 {
+	padding-bottom: 0.5rem;
+}
+.brickmoat-admin .pb-2\.5 {
+	padding-bottom: 0.625rem;
+}
+.brickmoat-admin .pb-\[22px\] {
+	padding-bottom: 22px;
+}
+.brickmoat-admin .pl-2 {
+	padding-right: 0.5rem;
+}
+.brickmoat-admin .pl-3 {
+	padding-right: 0.75rem;
+}
+.brickmoat-admin .pr-1 {
+	padding-left: 0.25rem;
+}
+.brickmoat-admin .pr-9 {
+	padding-left: 2.25rem;
+}
+.brickmoat-admin .pt-1 {
+	padding-top: 0.25rem;
+}
+.brickmoat-admin .pt-2 {
+	padding-top: 0.5rem;
+}
+.brickmoat-admin .pt-3 {
+	padding-top: 0.75rem;
+}
+.brickmoat-admin .pt-4 {
+	padding-top: 1rem;
+}
+.brickmoat-admin .pt-5 {
+	padding-top: 1.25rem;
+}
+.brickmoat-admin .pt-\[18px\] {
+	padding-top: 18px;
+}
+.brickmoat-admin .text-left {
+	text-align: right;
+}
+.brickmoat-admin .text-center {
+	text-align: center;
+}
+.brickmoat-admin .text-right {
+	text-align: left;
+}
+.brickmoat-admin .align-middle {
+	vertical-align: middle;
+}
+.brickmoat-admin .font-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+.brickmoat-admin .text-12 {
+	font-size: 12px;
+	line-height: 1.45;
+}
+.brickmoat-admin .text-13 {
+	font-size: 13px;
+	line-height: 1.5;
+}
+.brickmoat-admin .text-14 {
+	font-size: 14px;
+	line-height: 1.5;
+}
+.brickmoat-admin .text-16 {
+	font-size: 16px;
+	line-height: 1.4;
+}
+.brickmoat-admin .text-18 {
+	font-size: 18px;
+	line-height: 1.35;
+}
+.brickmoat-admin .text-20 {
+	font-size: 20px;
+	line-height: 1.3;
+}
+.brickmoat-admin .text-22 {
+	font-size: 22px;
+	line-height: 1.25;
+}
+.brickmoat-admin .text-24 {
+	font-size: 24px;
+	line-height: 1.25;
+}
+.brickmoat-admin .text-28 {
+	font-size: 28px;
+	line-height: 1.15;
+}
+.brickmoat-admin .text-30 {
+	font-size: 30px;
+	line-height: 1.15;
+}
+.brickmoat-admin .text-32 {
+	font-size: 32px;
+	line-height: 1.15;
+}
+.brickmoat-admin .font-medium {
+	font-weight: 500;
+}
+.brickmoat-admin .font-normal {
+	font-weight: 400;
+}
+.brickmoat-admin .font-semibold {
+	font-weight: 600;
+}
+.brickmoat-admin .tabular-nums {
+	--tw-numeric-spacing: tabular-nums;
+	font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
+}
+.brickmoat-admin .leading-\[1\.45\] {
+	line-height: 1.45;
+}
+.brickmoat-admin .leading-\[1\.4\] {
+	line-height: 1.4;
+}
+.brickmoat-admin .leading-\[1\.55\] {
+	line-height: 1.55;
+}
+.brickmoat-admin .leading-\[1\.5\] {
+	line-height: 1.5;
+}
+.brickmoat-admin .leading-\[1\.6\] {
+	line-height: 1.6;
+}
+.brickmoat-admin .tracking-\[-0\.01em\] {
+	letter-spacing: -0.01em;
+}
+.brickmoat-admin .tracking-\[-0\.02em\] {
+	letter-spacing: -0.02em;
+}
+.brickmoat-admin .tracking-wide {
+	letter-spacing: 0.025em;
+}
+.brickmoat-admin .text-accent {
+	color: var(--bm-accent);
+}
+.brickmoat-admin .text-accent-on {
+	color: var(--bm-on-accent);
+}
+.brickmoat-admin .text-attack {
+	color: var(--bm-attack);
+}
+.brickmoat-admin .text-blocked {
+	color: var(--bm-blocked);
+}
+.brickmoat-admin .text-faint {
+	color: var(--bm-faint);
+}
+.brickmoat-admin .text-ink {
+	color: var(--bm-text);
+}
+.brickmoat-admin .text-muted {
+	color: var(--bm-muted);
+}
+.brickmoat-admin .text-ok {
+	color: var(--bm-ok);
+}
+.brickmoat-admin .underline {
+	text-decoration-line: underline;
+}
+.brickmoat-admin .line-through {
+	text-decoration-line: line-through;
+}
+.brickmoat-admin .no-underline {
+	text-decoration-line: none;
+}
+.brickmoat-admin .underline-offset-2 {
+	text-underline-offset: 2px;
+}
+.brickmoat-admin .opacity-0 {
+	opacity: 0;
+}
+.brickmoat-admin .opacity-60 {
+	opacity: 0.6;
+}
+.brickmoat-admin .shadow {
+	--tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+	--tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.brickmoat-admin .shadow-\[0_1px_2px_rgba\(0\2c 0\2c 0\2c 0\.25\)\] {
+	--tw-shadow: 0 1px 2px rgba(0,0,0,0.25);
+	--tw-shadow-colored: 0 1px 2px var(--tw-shadow-color);
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.brickmoat-admin .shadow-\[inset_3px_0_0_var\(--bm-accent\)\] {
+	--tw-shadow: inset 3px 0 0 var(--bm-accent);
+	--tw-shadow-colored: inset 3px 0 0 var(--tw-shadow-color);
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.brickmoat-admin .shadow-none {
+	--tw-shadow: 0 0 #0000;
+	--tw-shadow-colored: 0 0 #0000;
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.brickmoat-admin .shadow-pop {
+	--tw-shadow: var(--bm-shadow-pop);
+	--tw-shadow-colored: var(--bm-shadow-pop);
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.brickmoat-admin .ring {
+	--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+	--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+	box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+.brickmoat-admin .filter {
+	filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.brickmoat-admin .transition-\[width\] {
+	transition-property: width;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: 150ms;
+}
+.brickmoat-admin .transition-colors {
+	transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: 150ms;
+}
+.brickmoat-admin .transition-transform {
+	transition-property: transform;
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	transition-duration: 150ms;
+}
+.brickmoat-admin .duration-1000 {
+	transition-duration: 1000ms;
+}
+.brickmoat-admin .duration-300 {
+	transition-duration: 300ms;
+}
+.brickmoat-admin .ease-out {
+	transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+.brickmoat-admin .\[grid-template-columns\:repeat\(auto-fit\2c minmax\(min\(100\%\2c 200px\)\2c 1fr\)\)\] {
+	grid-template-columns: repeat(auto-fit,minmax(min(100%, 200px),1fr));
+}
+.brickmoat-admin .\[grid-template-columns\:repeat\(auto-fit\2c minmax\(min\(100\%\2c 230px\)\2c 1fr\)\)\] {
+	grid-template-columns: repeat(auto-fit,minmax(min(100%, 230px),1fr));
+}
+.brickmoat-admin .\[grid-template-columns\:repeat\(auto-fit\2c minmax\(min\(100\%\2c 260px\)\2c 1fr\)\)\] {
+	grid-template-columns: repeat(auto-fit,minmax(min(100%, 260px),1fr));
+}
+.brickmoat-admin .\[grid-template-columns\:repeat\(auto-fit\2c minmax\(min\(100\%\2c 300px\)\2c 1fr\)\)\] {
+	grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr));
+}
+.brickmoat-admin .\[grid-template-columns\:repeat\(auto-fit\2c minmax\(min\(100\%\2c 340px\)\2c 1fr\)\)\] {
+	grid-template-columns: repeat(auto-fit,minmax(min(100%, 340px),1fr));
+}
+.brickmoat-admin .\[grid-template-columns\:repeat\(auto-fit\2c minmax\(min\(100\%\2c 440px\)\2c 1fr\)\)\] {
+	grid-template-columns: repeat(auto-fit,minmax(min(100%, 440px),1fr));
+}
+.brickmoat-admin .\[grid-template-columns\:repeat\(auto-fit\2c minmax\(min\(100\%\2c 480px\)\2c 1fr\)\)\] {
+	grid-template-columns: repeat(auto-fit,minmax(min(100%, 480px),1fr));
+}
+
+/* The page behind the app takes the app's ground colour, light or dark. */
+body.brickmoat-admin-page,
+body.brickmoat-admin-page #wpwrap,
+body.brickmoat-admin-page #wpcontent,
+body.brickmoat-admin-page #wpbody-content {
+	background: var(--bm-page-bg, #f6f6f3);
+}
+body.brickmoat-admin-page #wpfooter {
+	color: var(--bm-page-muted, #5e5d58);
+}
+body.brickmoat-admin-page .brickmoat-wrap {
+	margin: 0;
+	padding: 28px 0 40px 20px;
+}
+@media screen and (max-width: 782px) {
+	body.brickmoat-admin-page .brickmoat-wrap {
+		padding: 20px 0 32px 10px;
+	}
+}
+
+.brickmoat-admin {
+	max-width: 1180px;
+	margin: 0 auto;
+}
+.brickmoat-admin .sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+.brickmoat-admin .placeholder\:text-faint::-moz-placeholder {
+	color: var(--bm-faint);
+}
+.brickmoat-admin .placeholder\:text-faint::placeholder {
+	color: var(--bm-faint);
+}
+.brickmoat-admin .first\:border-t-0:first-child {
+	border-top-width: 0px;
+}
+.brickmoat-admin .first\:pl-\[22px\]:first-child {
+	padding-right: 22px;
+}
+.brickmoat-admin .last\:pr-\[22px\]:last-child {
+	padding-left: 22px;
+}
+.brickmoat-admin .hover\:border-accent-hover:hover {
+	border-color: var(--bm-accent-hover);
+}
+.brickmoat-admin .hover\:bg-accent-hover:hover {
+	background-color: var(--bm-accent-hover);
+}
+.brickmoat-admin .hover\:bg-blocked-soft:hover {
+	background-color: var(--bm-blocked-soft);
+}
+.brickmoat-admin .hover\:bg-chip:hover {
+	background-color: var(--bm-chip);
+}
+.brickmoat-admin .hover\:bg-surface-hover:hover {
+	background-color: var(--bm-surface-hover);
+}
+.brickmoat-admin .hover\:text-accent-hover:hover {
+	color: var(--bm-accent-hover);
+}
+.brickmoat-admin .hover\:text-accent-on:hover {
+	color: var(--bm-on-accent);
+}
+.brickmoat-admin .hover\:text-blocked:hover {
+	color: var(--bm-blocked);
+}
+.brickmoat-admin .hover\:text-ink:hover {
+	color: var(--bm-text);
+}
+.brickmoat-admin .hover\:underline:hover {
+	text-decoration-line: underline;
+}
+.brickmoat-admin .focus\:border-accent:focus {
+	border-color: var(--bm-accent);
+}
+.brickmoat-admin .focus\:shadow-none:focus {
+	--tw-shadow: 0 0 #0000;
+	--tw-shadow-colored: 0 0 #0000;
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.brickmoat-admin .disabled\:cursor-default:disabled {
+	cursor: default;
+}
+.brickmoat-admin .disabled\:bg-chip:disabled {
+	background-color: var(--bm-chip);
+}
+.brickmoat-admin .disabled\:text-muted:disabled {
+	color: var(--bm-muted);
+}
+.brickmoat-admin .disabled\:opacity-55:disabled {
+	opacity: 0.55;
+}
+.brickmoat-admin :is(.peer:checked ~ .peer-checked\:block) {
+	display: block;
+}
+.brickmoat-admin :is(.peer:checked ~ .peer-checked\:border-accent) {
+	border-color: var(--bm-accent);
+}
+.brickmoat-admin :is(.peer:checked ~ .peer-checked\:bg-accent) {
+	background-color: var(--bm-accent);
+}
+.brickmoat-admin :is(.peer:focus-visible ~ .peer-focus-visible\:outline) {
+	outline-style: solid;
+}
+.brickmoat-admin :is(.peer:focus-visible ~ .peer-focus-visible\:outline-2) {
+	outline-width: 2px;
+}
+.brickmoat-admin :is(.peer:focus-visible ~ .peer-focus-visible\:outline-offset-2) {
+	outline-offset: 2px;
+}
+.brickmoat-admin :is(.peer:focus-visible ~ .peer-focus-visible\:outline-focus) {
+	outline-color: var(--bm-focus);
+}
+.brickmoat-admin .aria-disabled\:pointer-events-none[aria-disabled="true"] {
+	pointer-events: none;
+}
+.brickmoat-admin .aria-disabled\:opacity-55[aria-disabled="true"] {
+	opacity: 0.55;
+}
+.brickmoat-admin .aria-\[invalid\=true\]\:border-blocked[aria-invalid="true"] {
+	border-color: var(--bm-blocked);
+}
+.brickmoat-admin .data-\[state\=checked\]\:translate-x-\[21px\][data-state="checked"] {
+	--tw-translate-x: 21px;
+	transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.brickmoat-admin .data-\[state\=checked\]\:border-accent[data-state="checked"] {
+	border-color: var(--bm-accent);
+}
+.brickmoat-admin .data-\[state\=checked\]\:bg-accent[data-state="checked"] {
+	background-color: var(--bm-accent);
+}
+.brickmoat-admin .data-\[state\=checked\]\:bg-accent-tint[data-state="checked"] {
+	background-color: var(--bm-accent-tint);
+}
+.brickmoat-admin .data-\[state\=checked\]\:shadow-\[inset_0_0_0_1px_var\(--bm-accent\)\][data-state="checked"] {
+	--tw-shadow: inset 0 0 0 1px var(--bm-accent);
+	--tw-shadow-colored: inset 0 0 0 1px var(--tw-shadow-color);
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+@media (min-width: 1024px) {
+	.brickmoat-admin .lg\:sticky {
+		position: sticky;
+	}
+	.brickmoat-admin .lg\:top-12 {
+		top: 3rem;
+	}
+	.brickmoat-admin .lg\:flex-col {
+		flex-direction: column;
+	}
+	.brickmoat-admin .lg\:gap-0\.5 {
+		gap: 0.125rem;
+	}
+	.brickmoat-admin .lg\:\[grid-template-columns\:200px_minmax\(0\2c 1fr\)\] {
+		grid-template-columns: 200px minmax(0,1fr);
+	}
+}
+@media (min-width: 1280px) {
+	.brickmoat-admin .xl\:\[grid-template-columns\:minmax\(0\2c 1fr\)_340px\] {
+		grid-template-columns: minmax(0,1fr) 340px;
+	}
+}
+.brickmoat-admin :is(.\[\&_\.recharts-surface\]\:outline-none .recharts-surface) {
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+

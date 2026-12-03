@@ -1,0 +1,119 @@
+/*
+ * Brickmoat design tokens.
+ *
+ * Brand: the same mark and green as Brickmoat on Shopify (#0C7A5A on light, #2FBD8B on
+ * its dark surfaces). Layout, type and the meaning of colour follow the "Brickmoat for
+ * WooCommerce" design: warm neutral ground, green = protected, amber = attack,
+ * red = a stopped attempt, 10px card corners, hairline borders, no gradients.
+ *
+ * Declared on :root for the web app and on .brickmoat-admin for the plugin's screens,
+ * so nothing depends on, or leaks into, WordPress's own admin styles. Dark values apply
+ * to anything inside [data-bm-theme="dark"].
+ */
+:root,
+.brickmoat-admin {
+  --bm-bg: #f6f6f3;
+  --bm-surface: #ffffff;
+  --bm-surface-hover: #fafaf8;
+  --bm-chip: #f1f0ec;
+  --bm-border: #e5e3dd;
+  --bm-border-soft: #efede8;
+  --bm-border-strong: #d6d4ce;
+  --bm-track: #c9c7c1;
+
+  --bm-text: #1b1b18;
+  --bm-muted: #5e5d58;
+  --bm-faint: #6b6a64;
+
+  /* Brand green: actions, links, selected states. */
+  --bm-accent: #0c7a5a;
+  --bm-accent-hover: #085c44;
+  --bm-accent-soft: #e4f3ee;
+  --bm-accent-tint: #f2f8f6;
+  --bm-on-accent: #ffffff;
+
+  /* Green: protected, allowed. */
+  --bm-ok: #085c44;
+  --bm-ok-strong: #0c7a5a;
+  --bm-ok-soft: #e4f3ee;
+
+  /* Amber: attack, lockdown, a shopper who was checked. */
+  --bm-attack: #8a3f06;
+  --bm-attack-strong: #b45309;
+  --bm-attack-soft: #fdf0e1;
+  --bm-attack-tint: #fdf6ec;
+  --bm-attack-border: #f1d9b5;
+
+  /* Red: an attempt that was stopped. */
+  --bm-blocked: #9b1c14;
+  --bm-blocked-soft: #fbeae8;
+
+  /* Charts. Allowed and blocked differ in lightness as well as hue. */
+  --bm-chart-allowed: #9cc7b6;
+  --bm-chart-blocked: #d97706;
+  --bm-chart-checked: #e9c46a;
+  --bm-chart-line: #5e9c86;
+  --bm-chart-grid: #efede8;
+  --bm-chart-axis: #6b6a64;
+  --bm-chart-baseline: #8a8984;
+
+  --bm-focus: #2457d6;
+  --bm-shadow-pop: 0 8px 28px rgba(27, 27, 24, 0.14), 0 0 0 1px rgba(27, 27, 24, 0.06);
+  --bm-overlay: rgba(27, 27, 24, 0.45);
+
+  --bm-radius: 10px;
+  --bm-radius-control: 6px;
+  --bm-font: var(--font-inter, 'Inter Variable'), Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  color-scheme: light;
+}
+
+[data-bm-theme='dark'],
+[data-bm-theme='dark'] .brickmoat-admin,
+.brickmoat-admin[data-bm-theme='dark'] {
+  --bm-bg: #0e1513;
+  --bm-surface: #141d1a;
+  --bm-surface-hover: #19241f;
+  --bm-chip: #1e2b26;
+  --bm-border: #24312c;
+  --bm-border-soft: #1d2924;
+  --bm-border-strong: #364740;
+  --bm-track: #3c4d46;
+
+  --bm-text: #eef3f0;
+  --bm-muted: #a6b5ae;
+  --bm-faint: #94a59d;
+
+  --bm-accent: #2fbd8b;
+  --bm-accent-hover: #4dcb9d;
+  --bm-accent-soft: #16302a;
+  --bm-accent-tint: #122520;
+  --bm-on-accent: #04140c;
+
+  --bm-ok: #7adcb4;
+  --bm-ok-strong: #2fbd8b;
+  --bm-ok-soft: #16302a;
+
+  --bm-attack: #f6bb74;
+  --bm-attack-strong: #f59e0b;
+  --bm-attack-soft: #33240f;
+  --bm-attack-tint: #251b0d;
+  --bm-attack-border: #5a4320;
+
+  --bm-blocked: #f6a79f;
+  --bm-blocked-soft: #3a1b18;
+
+  --bm-chart-allowed: #3f7362;
+  --bm-chart-blocked: #f59e0b;
+  --bm-chart-checked: #c9a544;
+  --bm-chart-line: #6fb9a0;
+  --bm-chart-grid: #1f2c27;
+  --bm-chart-axis: #94a59d;
+  --bm-chart-baseline: #7f9088;
+
+  --bm-focus: #8fb0ff;
+  --bm-shadow-pop: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --bm-overlay: rgba(4, 10, 8, 0.66);
+
+  color-scheme: dark;
+}

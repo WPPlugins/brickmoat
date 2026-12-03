@@ -1,0 +1,13 @@
+{
+  "name": "@brickmoat/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript types shared by the web app's API and its clients.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}
