@@ -1,20 +1,31 @@
-=== Brickmoat for WooCommerce ===
+=== Brickmoat – Stop Card Testing, Fake Orders & Fraud for WooCommerce ===
 Contributors: qaisarmughal
-Tags: woocommerce, card testing, fraud prevention, checkout security, bot protection
+Tags: card testing, fake orders, fraud prevention, carding, bot protection
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Stops card-testing attacks at your WooCommerce checkout, locks down by itself during an attack, and clears the fake orders afterwards.
+Stop card testing attacks, fake orders and checkout fraud in WooCommerce. Blocks carding bots, locks down during an attack, clears the failed orders.
 
 == Description ==
 
-Card testing is when bots try hundreds of stolen card numbers on your checkout to find the ones that still work. It leaves you with failed orders, a flood of emails, card fees for every attempt, and sometimes a warning from Stripe or PayPal.
+Brickmoat is a free fraud prevention plugin for WooCommerce. It stops card testing attacks (also called carding) and the fake orders they leave behind.
+
+Card testing is when bots try hundreds of stolen card numbers on your checkout to find the ones that still work. It leaves you with hundreds of failed orders, a flood of emails, card fees for every attempt, and sometimes a warning from Stripe or PayPal.
 
 Brickmoat stops it where it happens: on every route that can charge a card, on your own server, before your payment provider is ever called.
+
+= Signs of a card testing attack =
+
+* Dozens or hundreds of failed orders within minutes.
+* Orders for your cheapest product, with made-up names and addresses.
+* A flood of "order failed" emails, or spam orders through PayPal.
+* An email from Stripe or PayPal about unusual declined payments.
+
+If that is what you are seeing, install Brickmoat: protection starts the moment it is activated.
 
 **See it on a working shop:** [Brickmoat demo store](https://demowp.brickmoat.com)
 
@@ -70,6 +81,22 @@ Brickmoat is an independent product. It is not made, endorsed or supported by Wo
 
 == Frequently Asked Questions ==
 
+= How do I stop card testing attacks on WooCommerce? =
+
+Install and activate Brickmoat. There is nothing to set up. From that moment every route that can charge a card is checked on your own server before your payment provider is called, failed cards are counted for each visitor, network, email and device, and the checkout locks down by itself when declines spike.
+
+= Why am I suddenly getting hundreds of failed orders? =
+
+That is almost always a card testing attack, also called carding. A bot is trying stolen card numbers on your checkout, and every declined card leaves a failed order. The bot usually posts straight to WooCommerce's checkout routes without opening your shop pages, which is why a CAPTCHA on the checkout page does not stop it. Brickmoat checks those routes, and its Cleanup screen moves the failed orders an attack left behind to Trash.
+
+= Does it stop fake orders and spam orders? =
+
+Yes, when they are placed by bots and scripts. Brickmoat tells a real shopper from a script, stops the script before the order reaches your payment provider, and clears the unpaid orders it left. For a person who keeps placing orders you do not want, open the event log, select one of their attempts and choose "Always block this visitor".
+
+= Do I still need a CAPTCHA or reCAPTCHA on my checkout? =
+
+No. Brickmoat checks shoppers quietly, so most of them never see a question. Only an unsure case, or a guest during an attack, is asked a quick "I'm human" question. That question is Brickmoat's own and contacts no one; you can use Cloudflare Turnstile for it instead if you prefer.
+
 = Do I need an account or an API key? =
 
 No. The free plugin works completely on its own. A licence key is only needed for the optional Pro service.
@@ -86,9 +113,13 @@ It is built not to. Returning customers and logged-in staff skip the checks, and
 
 No. The decision is made on your server from data already at hand, in a few milliseconds. The event log is written after the page has been sent to the shopper.
 
-= Which payment providers does it work with? =
+= Does it work with Stripe, PayPal and other payment gateways? =
 
-All of them. Brickmoat guards WooCommerce's own checkout routes, so it does not depend on the gateway. It works with the block checkout and the classic checkout whichever gateway you use.
+Yes. Brickmoat guards WooCommerce's own checkout routes rather than any one gateway, so an order is checked before Stripe, PayPal or any other gateway is asked to charge the card. It works with the block checkout and the classic checkout whichever gateway you use.
+
+= Can I block a visitor myself? =
+
+Yes. In the event log, select an attempt and choose "Always block this visitor". You can undo it under Settings. To make sure someone is never stopped, add their internet address to the "Always allow" list.
 
 = What happens during lockdown? =
 
@@ -143,13 +174,17 @@ By default the "I'm human" check is Brickmoat's own and contacts no one. If you 
 
 == Screenshots ==
 
-1. Overview: checkout attempts, bots blocked and why they were stopped.
-2. An attack in progress, with lockdown on.
-3. Junk-order cleanup after an attack.
+1. Overview: checkout attempts, card testing bots blocked and why they were stopped.
+2. A card testing attack in progress, with lockdown on.
+3. Cleanup: the fake and failed orders an attack left behind.
 4. The event log: a plain reason for every decision.
 5. Settings: protection level, who is always allowed, and alerts.
 
 == Changelog ==
+
+= 1.0.4 =
+* The plugin's name on the Plugins screen now says what it does. Its menu is still called Brickmoat.
+* The readme answers the questions shop owners ask most: how to stop card testing, where hundreds of failed orders come from, and whether a CAPTCHA is still needed.
 
 = 1.0.3 =
 * With Pro active, Settings → Licence now links to your online Brickmoat account and says how to sign in.
@@ -166,6 +201,9 @@ By default the "I'm human" check is Brickmoat's own and contacts no one. If you 
 * First release: protection on every checkout route, failed-card limits, automatic lockdown, junk-order cleanup, email and Slack alerts, a downloadable attack report, the event log, and the optional Pro service.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+A clearer name on the Plugins screen and a fuller readme. Nothing changes in how Brickmoat protects your checkout.
 
 = 1.0.3 =
 Pro customers can open their online Brickmoat account from Settings → Licence.

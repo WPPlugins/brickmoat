@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Brickmoat for WooCommerce
+ * Plugin Name:       Brickmoat – Stop Card Testing, Fake Orders & Fraud for WooCommerce
  * Plugin URI:        https://woo.brickmoat.com
- * Description:       Stops card-testing attacks and fake orders at your WooCommerce checkout.
- * Version:           1.0.3
+ * Description:       Stops card testing attacks, fake orders and checkout fraud in WooCommerce, on your own server.
+ * Version:           1.0.4
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Brickmoat
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BRICKMOAT_VERSION', '1.0.3' );
+define( 'BRICKMOAT_VERSION', '1.0.4' );
 define( 'BRICKMOAT_FILE', __FILE__ );
 define( 'BRICKMOAT_DIR', plugin_dir_path( __FILE__ ) );
 
